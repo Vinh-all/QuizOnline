@@ -13,7 +13,7 @@ const generateToken = (user) => {
 
 // Đăng ký tài khoản mới (Mặc định: student)
 exports.register = async (req, res) => {
-  const { email, password, full_name, role = 'student' } = req.body;
+  const { email, password, full_name } = req.body;
 
   if (!email || !password || !full_name) {
     return res.status(400).json({
@@ -36,16 +36,12 @@ exports.register = async (req, res) => {
     const salt = await bcrypt.genSalt(10);
     const passwordHash = await bcrypt.hash(password, salt);
 
-    // 3. Cho phép vai trò hợp lệ
-    const validRoles = ['student', 'teacher'];
-    const assignedRole = validRoles.includes(role) ? role : 'student';
-
-    // 4. Lưu vào database
+    // 3. Đăng ký công khai luôn tạo tài khoản student
     const newUser = await db.query(
       `INSERT INTO users (email, password_hash, full_name, role)
        VALUES ($1, $2, $3, $4)
        RETURNING id, email, full_name, role, created_at`,
-      [email.toLowerCase().trim(), passwordHash, full_name.trim(), assignedRole]
+      [email.toLowerCase().trim(), passwordHash, full_name.trim(), 'student']
     );
 
     const user = newUser.rows[0];
