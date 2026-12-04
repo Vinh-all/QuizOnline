@@ -1,4 +1,5 @@
 const jwt = require('jsonwebtoken');
+const { secret: jwtSecret } = require('../config/jwt');
 
 // Middleware xác thực JWT Token
 const authenticateToken = (req, res, next) => {
@@ -12,7 +13,7 @@ const authenticateToken = (req, res, next) => {
     });
   }
 
-  jwt.verify(token, process.env.JWT_SECRET || 'super_secret_jwt_key_quizonline_2026', (err, user) => {
+  jwt.verify(token, jwtSecret, (err, user) => {
     if (err) {
       return res.status(403).json({
         success: false,

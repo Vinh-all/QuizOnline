@@ -3,6 +3,8 @@ const cors = require('cors');
 const morgan = require('morgan');
 const compression = require('compression');
 require('dotenv').config();
+// Fail before loading routes or listening if token signing is not configured.
+require('./config/jwt');
 
 const authRoutes = require('./routes/authRoutes');
 const testRoutes = require('./routes/testRoutes');

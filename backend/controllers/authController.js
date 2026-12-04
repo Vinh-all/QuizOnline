@@ -1,12 +1,13 @@
 const bcrypt = require('bcryptjs');
 const jwt = require('jsonwebtoken');
+const { secret: jwtSecret } = require('../config/jwt');
 const db = require('../database/db');
 
 // Hàm tạo JWT Token
 const generateToken = (user) => {
   return jwt.sign(
     { id: user.id, email: user.email, role: user.role, full_name: user.full_name },
-    process.env.JWT_SECRET || 'super_secret_jwt_key_quizonline_2026',
+    jwtSecret,
     { expiresIn: process.env.JWT_EXPIRES_IN || '7d' }
   );
 };
