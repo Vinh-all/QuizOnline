@@ -7,7 +7,8 @@
     "start": "node server.js",
     "dev": "nodemon server.js",
     "db:test": "node database/test_connection.js",
-    "db:migrate": "node database/run_migrations.js"
+    "db:migrate": "node database/run_migrations.js",
+    "test": "node --test tests/*.test.js"
   },
   "dependencies": {
     "bcryptjs": "^2.4.3",
